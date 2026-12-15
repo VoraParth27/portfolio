@@ -1,0 +1,24 @@
+/* Dashboard cards shown at the top of the Django admin home page. */
+.pv-dashboard { margin-bottom: 2rem; }
+.pv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.pv-stat { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 14px; background: var(--darkened-bg, #f5f6fb); border: 1px solid var(--hairline-color, #e3e5ee); text-decoration: none; color: var(--body-fg, #222); transition: transform .2s, box-shadow .2s; }
+.pv-stat:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
+.pv-stat-icon { font-size: 20px; color: #7c5cff; }
+.pv-stat-value { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.pv-stat-label { font-size: 13px; color: var(--body-quiet-color, #666); }
+.pv-stat--alert { border-color: #f59e0b; }
+.pv-stat--alert .pv-stat-icon, .pv-stat--alert .pv-stat-value { color: #d97706; }
+
+.pv-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.pv-panel { padding: 18px; border-radius: 14px; border: 1px solid var(--hairline-color, #e3e5ee); background: var(--body-bg, #fff); }
+.pv-panel h2 { margin: 0 0 12px; padding: 0; font-size: 15px; background: none; color: var(--body-fg, #222); text-transform: none; }
+.pv-msg { display: flex; flex-direction: column; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; text-decoration: none; }
+.pv-msg:hover { background: var(--darkened-bg, #f5f6fb); }
+.pv-msg span, .pv-activity span { font-size: 12px; color: var(--body-quiet-color, #777); }
+.pv-msg--unread strong::before { content: "●"; color: #f59e0b; margin-right: 6px; font-size: 10px; }
+.pv-activity { margin: 0 0 10px; font-size: 13px; line-height: 1.4; }
+.pv-activity span { display: block; }
+.pv-empty { color: var(--body-quiet-color, #777); font-size: 13px; }
+.pv-more { display: inline-block; margin-top: 10px; font-size: 13px; }
+.pv-action { display: block; padding: 9px 12px; margin-bottom: 8px; border-radius: 10px; background: var(--darkened-bg, #f5f6fb); text-decoration: none; font-size: 13px; font-weight: 600; }
+.pv-action:hover { background: #7c5cff; color: #fff; }

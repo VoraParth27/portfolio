@@ -1,0 +1,47 @@
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Skills</p>
+      <h2>Technologies I <span class="gradient-text">work with</span></h2>
+    </header>
+
+    {% if categories|length > 1 %}
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+        <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+        {% for category in categories %}
+          {% if category.skills.all %}
+            <button class="filter-btn" type="button" data-filter="cat-{{ category.pk }}" role="tab" aria-selected="false">
+              <i class="bi {{ category.icon|default:'bi-code-slash' }}"></i> {{ category.name }}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="skills-grid" id="skillsGrid">
+      {% for category in categories %}
+        {% if category.skills.all %}
+          <article class="card skill-card reveal" data-category="cat-{{ category.pk }}">
+            <h3>
+              <span class="card-icon card-icon-sm"><i class="bi {{ category.icon|default:'bi-code-slash' }}"></i></span>
+              {{ category.name }}
+              <span class="count-pill">{{ category.skills.all|length }}</span>
+            </h3>
+            <ul class="skill-list">
+              {% for skill in category.skills.all %}
+                <li>
+                  <div class="skill-row"><span>{{ skill.name }}</span><span class="skill-pct">{{ skill.proficiency }}%</span></div>
+                  <div class="bar" role="progressbar" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ skill.name }} proficiency">
+                    <span class="bar-fill" data-level="{{ skill.proficiency }}"></span>
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </article>
+        {% endif %}
+      {% empty %}
+        <p class="muted">Skills will appear here once they are added in the admin panel.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

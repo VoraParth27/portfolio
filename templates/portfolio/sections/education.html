@@ -1,0 +1,29 @@
+<section class="section" id="education">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Education</p>
+      <h2>My academic <span class="gradient-text">journey</span></h2>
+    </header>
+
+    <ol class="timeline">
+      {% for item in education_list %}
+        <li class="timeline-item reveal">
+          <span class="timeline-dot{% if item.is_current %} is-current{% endif %}"></span>
+          <article class="card">
+            <div class="timeline-meta">
+              <span class="chip chip-accent">{{ item.period }}</span>
+              {% if item.is_current %}<span class="chip chip-live">Pursuing</span>{% endif %}
+            </div>
+            <h3>{{ item.degree }}</h3>
+            <p class="muted">{{ item.institution }}</p>
+            {% if item.score_value %}
+              <p class="score"><i class="bi bi-award"></i> {{ item.score_label }}: <strong>{{ item.score_value }}</strong></p>
+            {% endif %}
+          </article>
+        </li>
+      {% empty %}
+        <li class="muted">Education details will appear here once they are added in the admin panel.</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

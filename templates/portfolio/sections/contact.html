@@ -1,0 +1,145 @@
+
+<section class="section section-alt" id="contact">
+  <div class="container">
+
+    <header class="section-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's <span class="gradient-text">work together</span></h2>
+      <p class="muted">
+        Have a project, an opportunity or just a question?
+        Send me a message.
+      </p>
+    </header>
+
+    <div class="contact-grid">
+
+      <!-- Contact Information -->
+      <aside class="contact-info reveal">
+        <h3>Get in touch</h3>
+        <p class="muted">I usually reply within a couple of days.</p>
+
+        <ul class="info-list">
+
+          {% if profile.location %}
+          <li>
+            <i class="bi bi-geo-alt"></i>
+            <span>{{ profile.location }}</span>
+          </li>
+          {% endif %}
+
+          {% if profile.email %}
+          <li>
+            <i class="bi bi-envelope"></i>
+            <a href="mailto:{{ profile.email }}">
+              {{ profile.email }}
+            </a>
+          </li>
+          {% endif %}
+
+          {% if profile.phone %}
+          <li>
+            <i class="bi bi-telephone"></i>
+            <a href="tel:{{ profile.phone|cut:' ' }}">
+              {{ profile.phone }}
+            </a>
+          </li>
+          {% endif %}
+
+        </ul>
+
+        {% if profile.social_links %}
+        <h4 class="info-subtitle">Find me online</h4>
+
+        <ul class="social-rows">
+          {% for label, url, icon in profile.social_links %}
+          <li>
+            <a href="{{ url }}" target="_blank"
+               rel="noopener noreferrer">
+              <i class="bi {{ icon }}"></i>
+              <span>{{ label }}</span>
+              <i class="bi bi-arrow-up-right arrow"></i>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+      </aside>
+
+      <!-- Contact Form -->
+      <form class="card contact-form reveal"
+            id="contactForm"
+            method="post"
+            action="{% url 'portfolio:contact_submit' %}"
+            novalidate>
+
+        {% csrf_token %}
+        {{ form.ts }}
+
+        {% if form.non_field_errors %}
+        <div class="form-alert" role="alert">
+          {{ form.non_field_errors|join:" " }}
+        </div>
+        {% endif %}
+
+        <div class="form-row">
+
+          <div class="field{% if form.name.errors %} has-error{% endif %}">
+            <label for="{{ form.name.id_for_label }}">Name</label>
+            {{ form.name }}
+            <small class="error">
+              {{ form.name.errors|join:" " }}
+            </small>
+          </div>
+
+          <div class="field{% if form.email.errors %} has-error{% endif %}">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            <small class="error">
+              {{ form.email.errors|join:" " }}
+            </small>
+          </div>
+
+        </div>
+
+        <div class="field{% if form.subject.errors %} has-error{% endif %}">
+          <label for="{{ form.subject.id_for_label }}">Subject</label>
+          {{ form.subject }}
+          <small class="error">
+            {{ form.subject.errors|join:" " }}
+          </small>
+        </div>
+
+        <div class="field{% if form.message.errors %} has-error{% endif %}">
+          <label for="{{ form.message.id_for_label }}">Message</label>
+          {{ form.message }}
+          <small class="error">
+            {{ form.message.errors|join:" " }}
+          </small>
+        </div>
+
+        <!-- Honeypot -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="{{ form.website.id_for_label }}">
+            Leave this field empty
+          </label>
+          {{ form.website }}
+        </div>
+
+        <button class="btn btn-primary btn-block"
+                type="submit"
+                id="contactSubmit">
+
+          <span class="btn-label">
+            <i class="bi bi-send"></i> Send message
+          </span>
+
+          <span class="btn-spinner" aria-hidden="true"></span>
+
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>

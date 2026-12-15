@@ -1,0 +1,72 @@
+<section class="section" id="about">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">About me</p>
+      <h2>A little about <span class="gradient-text">who I am</span></h2>
+    </header>
+
+    <div class="about-grid">
+      {# Left: photo + story #}
+      <div class="about-main reveal">
+        <div class="about-profile">
+          {% if profile.avatar %}
+            <img class="about-photo" src="{{ profile.avatar.url }}" alt="{{ profile.name }}" loading="lazy" width="120" height="120">
+          {% else %}
+            <div class="about-photo about-photo-initials">{{ profile.initials }}</div>
+          {% endif %}
+          <div>
+            <h3>{{ profile.name }}</h3>
+            <p class="muted">{{ profile.title }}</p>
+          </div>
+        </div>
+
+        {% for paragraph in profile.about_paragraphs %}
+          <p class="about-text">{{ paragraph }}</p>
+        {% empty %}
+          <p class="about-text">{{ profile.intro }}</p>
+        {% endfor %}
+        {% if profile.personal_intro %}<p class="about-text">{{ profile.personal_intro }}</p>{% endif %}
+
+        <ul class="quick-facts">
+          {% if education_list %}
+            {% with latest=education_list.0 %}
+              <li><i class="bi bi-mortarboard"></i><span>Studying</span><strong>{{ latest.degree }}</strong></li>
+            {% endwith %}
+          {% endif %}
+          {% if profile.location %}<li><i class="bi bi-geo-alt"></i><span>Based in</span><strong>{{ profile.location }}</strong></li>{% endif %}
+          {% if profile.language_list %}<li><i class="bi bi-translate"></i><span>Languages</span><strong>{{ profile.language_list|join:", " }}</strong></li>{% endif %}
+          {% if profile.linkedin_url %}
+            <li><i class="bi bi-linkedin"></i><span>LinkedIn</span><strong><a class="link" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">View profile</a></strong></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      {# Right: structured cards #}
+      <div class="about-cards">
+        {% if profile.career_goals %}
+          <article class="card reveal">
+            <div class="card-icon"><i class="bi bi-bullseye"></i></div>
+            <h3>Career goals</h3>
+            <p>{{ profile.career_goals }}</p>
+          </article>
+        {% endif %}
+
+        {% if profile.interest_list %}
+          <article class="card reveal">
+            <div class="card-icon"><i class="bi bi-cpu"></i></div>
+            <h3>Technical interests</h3>
+            <div class="chips">{% for item in profile.interest_list %}<span class="chip">{{ item }}</span>{% endfor %}</div>
+          </article>
+        {% endif %}
+
+        {% if profile.soft_skill_list %}
+          <article class="card reveal">
+            <div class="card-icon"><i class="bi bi-people"></i></div>
+            <h3>Strengths</h3>
+            <ul class="tick-list">{% for item in profile.soft_skill_list %}<li>{{ item }}</li>{% endfor %}</ul>
+          </article>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

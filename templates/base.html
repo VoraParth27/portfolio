@@ -1,0 +1,56 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} – {{ profile.title }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ profile.intro|truncatechars:155 }}{% endblock %}">
+  <meta name="theme-color" content="#0b1020">
+
+  {# Apply the saved/system theme BEFORE the page paints, to avoid a flash #}
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <noscript><style>.preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true"><div class="loader-ring"></div></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% include "portfolio/partials/navbar.html" %}
+
+  {# Django messages (used when JavaScript is off) become toasts #}
+  <div class="toast-stack" id="toastStack" aria-live="polite">
+    {% for message in messages %}
+      <div class="toast toast-{{ message.tags }} is-visible" role="status">
+        <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% else %}bi-exclamation-triangle-fill{% endif %}"></i>
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "portfolio/partials/footer.html" %}
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

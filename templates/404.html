@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page not found – {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="section error-page">
+  <div class="container center">
+    <p class="error-code gradient-text">404</p>
+    <h1>Page not found</h1>
+    <p class="muted">The page you are looking for does not exist or has been moved.</p>
+    <a class="btn btn-primary" href="{% url 'portfolio:home' %}"><i class="bi bi-house"></i> Back to home</a>
+  </div>
+</section>
+{% endblock %}

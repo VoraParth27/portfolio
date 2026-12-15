@@ -1,0 +1,23 @@
+<article class="card project-card reveal">
+  <a class="project-media" href="{% url 'portfolio:project_detail' project.slug %}" tabindex="-1" aria-hidden="true">
+    {% if project.image %}
+      <img src="{{ project.image.url }}" alt="" loading="lazy">
+    {% else %}
+      <div class="project-placeholder"><i class="bi bi-braces"></i></div>
+    {% endif %}
+  </a>
+  <div class="project-body">
+    <h3><a href="{% url 'portfolio:project_detail' project.slug %}">{{ project.title }}</a></h3>
+    <p class="muted">{{ project.short_description }}</p>
+    <div class="chips">{% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}</div>
+    <div class="project-actions">
+      <a class="btn btn-primary btn-sm" href="{% url 'portfolio:project_detail' project.slug %}">View Details</a>
+      {% if project.github_url %}
+        <a class="btn btn-ghost btn-sm" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub</a>
+      {% endif %}
+      {% if project.live_url %}
+        <a class="btn btn-ghost btn-sm" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+      {% endif %}
+    </div>
+  </div>
+</article>

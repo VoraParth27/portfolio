@@ -1,0 +1,62 @@
+{% url 'portfolio:resume_download' as resume_url %}
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="grid-lines"></span></div>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="dot"></span> Open to opportunities</p>
+      <h1>Hi, I'm <span class="gradient-text">{{ profile.name }}</span></h1>
+
+      {# Roles from the title ("A | B"); JavaScript rotates them, plain text without JS #}
+      <p class="hero-title">
+        <span class="role-static">{{ profile.title }}</span>
+        <span class="role-typed" id="roleTyped" data-roles="{{ profile.title_parts|join:'|' }}" aria-hidden="true"></span>
+      </p>
+      <p class="hero-intro">{{ profile.intro }}</p>
+
+      <div class="hero-actions">
+        {% if has_resume %}
+          <a class="btn btn-primary" href="{{ resume_url }}"><i class="bi bi-download"></i> Download Resume</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="#contact"><i class="bi bi-send"></i> Contact Me</a>
+        {% comment %} {% if profile.linkedin_url %}
+          <a class="btn btn-linkedin" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        {% endif %} {% endcomment %}
+      </div>
+
+      {% if profile.social_links %}
+        <div class="socials">
+          {% for label, url, icon in profile.social_links %}
+            <a href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ label }}" title="{{ label }}"><i class="bi {{ icon }}"></i></a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          {% if profile.avatar %}
+            <img class="avatar" src="{{ profile.avatar.url }}" alt="Portrait of {{ profile.name }}" width="360" height="360" fetchpriority="high">
+          {% else %}
+            <div class="avatar avatar-initials" role="img" aria-label="{{ profile.name }} avatar">{{ profile.initials }}</div>
+          {% endif %}
+        </div>
+        {% for part in profile.title_parts|slice:":2" %}
+          <span class="float-badge float-badge-{{ forloop.counter }}">
+            <i class="bi {% if forloop.first %}bi-code-slash{% else %}bi-cpu{% endif %}"></i> {{ part }}
+          </span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if stats %}
+    <div class="container">
+      <ul class="stat-strip reveal">
+        {% for stat in stats %}
+          <li><i class="bi {{ stat.icon }}"></i><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</section>

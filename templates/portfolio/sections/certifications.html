@@ -1,0 +1,40 @@
+<section class="section" id="certifications">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{% if has_experience %}Experience &amp; Certifications{% else %}Certifications{% endif %}</p>
+      <h2>Learning &amp; <span class="gradient-text">credentials</span></h2>
+    </header>
+
+    {% if experiences %}
+      <ol class="timeline timeline-compact">
+        {% for exp in experiences %}
+          <li class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <article class="card">
+              <span class="chip chip-accent">{{ exp.period }}</span>
+              <h3>{{ exp.role }}</h3>
+              <p class="muted">{{ exp.company }}</p>
+              {% if exp.points %}<ul class="tick-list">{% for point in exp.points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+            </article>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    {% if certifications %}
+      <div class="cert-grid">
+        {% for cert in certifications %}
+          <article class="card cert-card reveal">
+            <div class="card-icon"><i class="bi bi-patch-check"></i></div>
+            <h3>{{ cert.title }}</h3>
+            {% if cert.issuer %}<p class="muted">{{ cert.issuer }}</p>{% endif %}
+            {% if cert.issue_date %}<p class="muted small">{{ cert.issue_date|date:"F Y" }}</p>{% endif %}
+            {% if cert.credential_url %}
+              <a class="link" href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer">View credential <i class="bi bi-box-arrow-up-right"></i></a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} – {{ profile.name }}{% endblock %}
+{% block meta_description %}{{ project.short_description }}{% endblock %}
+
+{% block content %}
+<section class="section detail">
+  <div class="container detail-wrap">
+    <a class="link back-link" href="{% url 'portfolio:home' %}#projects"><i class="bi bi-arrow-left"></i> All projects</a>
+
+    <header class="detail-head reveal">
+      <p class="eyebrow">Project</p>
+      <h1>{{ project.title }}</h1>
+      <p class="lead muted">{{ project.short_description }}</p>
+      <div class="chips">{% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}</div>
+      <div class="project-actions">
+        {% if project.github_url %}
+          <a class="btn btn-primary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> View on GitHub</a>
+        {% endif %}
+        {% if project.live_url %}
+          <a class="btn btn-ghost" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="detail-media reveal">
+      {% if project.image %}
+        <img src="{{ project.image.url }}" alt="Screenshot of {{ project.title }}">
+      {% else %}
+        <div class="project-placeholder project-placeholder-lg"><i class="bi bi-braces"></i></div>
+      {% endif %}
+    </div>
+
+    <div class="detail-body reveal">
+      {% if project.description %}
+        <h2>Overview</h2>
+        <p>{{ project.description|linebreaksbr }}</p>
+      {% endif %}
+      {% if project.highlight_list %}
+        <h2>Key highlights</h2>
+        <ul class="tick-list">{% for item in project.highlight_list %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+
+    {% if other_projects %}
+      <h2 class="more-title">More projects</h2>
+      <div class="projects-grid">
+        {% for project in other_projects %}{% include "portfolio/partials/project_card.html" %}{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

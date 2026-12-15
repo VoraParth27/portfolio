@@ -1,0 +1,16 @@
+<section class="section section-alt" id="projects">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Projects</p>
+      <h2>Things I've <span class="gradient-text">built</span></h2>
+    </header>
+
+    <div class="projects-grid">
+      {% for project in projects %}
+        {% include "portfolio/partials/project_card.html" %}
+      {% empty %}
+        <p class="muted">Projects will appear here once they are added in the admin panel.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

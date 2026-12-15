@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% include "portfolio/sections/hero.html" %}
+  {% include "portfolio/sections/about.html" %}
+  {% include "portfolio/sections/skills.html" %}
+  {% include "portfolio/sections/education.html" %}
+  {% include "portfolio/sections/projects.html" %}
+  {% if has_certifications or has_experience %}
+    {% include "portfolio/sections/certifications.html" %}
+  {% endif %}
+  {% include "portfolio/sections/contact.html" %}
+{% endblock %}

@@ -87,7 +87,7 @@ Parth-Django-Portfolio/
 │
 ├── manage.py
 ├── requirements.txt
-├── .env.example
+├── .env
 ├── .gitignore
 │
 ├── config/
@@ -177,7 +177,7 @@ pip install -r requirements.txt
 
 ### 6. Configure Environment Variables
 
-Copy `.env.example` and rename the copy to `.env`.
+Configure the `.env` file in the project root.
 
 Keep the following setting during local development:
 
